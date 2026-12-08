@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -9,7 +9,61 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Resource Include="Images\**\*.jpg" />
+    <None Remove="images\crossroad_1.jpg" />
+    <None Remove="images\crossroad_2.jpg" />
+    <None Remove="images\crossroad_3.jpg" />
+    <None Remove="images\crossroad_4.jpg" />
+    <None Remove="images\crossroad_5.jpg" />
+    <None Remove="images\enemy_crossroad_1.jpg" />
+    <None Remove="images\enemy_crossroad_2.jpg" />
+    <None Remove="images\enemy_crossroad_3.jpg" />
+    <None Remove="images\enemy_crossroad_4.jpg" />
+    <None Remove="images\enemy_crossroad_5.jpg" />
+    <None Remove="images\finish_room_1.jpg" />
+    <None Remove="images\finish_room_2.jpg" />
+    <None Remove="images\finish_room_3.jpg" />
+    <None Remove="images\finish_room_4.jpg" />
+    <None Remove="images\merchant_room_1.jpg" />
+    <None Remove="images\merchant_room_2.jpg" />
+    <None Remove="images\merchant_room_3.jpg" />
+    <None Remove="images\merchant_room_4.jpg" />
+    <None Remove="images\room_1.jpg" />
+    <None Remove="images\room_2.jpg" />
+    <None Remove="images\room_3.jpg" />
+    <None Remove="images\room_4.jpg" />
+    <None Remove="images\treasure_room_1.jpg" />
+    <None Remove="images\treasure_room_2.jpg" />
+    <None Remove="images\treasure_room_3.jpg" />
+    <None Remove="images\treasure_room_4.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="images\crossroad_1.jpg" />
+    <Resource Include="images\crossroad_2.jpg" />
+    <Resource Include="images\crossroad_3.jpg" />
+    <Resource Include="images\crossroad_4.jpg" />
+    <Resource Include="images\crossroad_5.jpg" />
+    <Resource Include="images\enemy_crossroad_1.jpg" />
+    <Resource Include="images\enemy_crossroad_2.jpg" />
+    <Resource Include="images\enemy_crossroad_3.jpg" />
+    <Resource Include="images\enemy_crossroad_4.jpg" />
+    <Resource Include="images\enemy_crossroad_5.jpg" />
+    <Resource Include="images\finish_room_1.jpg" />
+    <Resource Include="images\finish_room_2.jpg" />
+    <Resource Include="images\finish_room_3.jpg" />
+    <Resource Include="images\finish_room_4.jpg" />
+    <Resource Include="images\merchant_room_1.jpg" />
+    <Resource Include="images\merchant_room_2.jpg" />
+    <Resource Include="images\merchant_room_3.jpg" />
+    <Resource Include="images\merchant_room_4.jpg" />
+    <Resource Include="images\room_1.jpg" />
+    <Resource Include="images\room_2.jpg" />
+    <Resource Include="images\room_3.jpg" />
+    <Resource Include="images\room_4.jpg" />
+    <Resource Include="images\treasure_room_1.jpg" />
+    <Resource Include="images\treasure_room_2.jpg" />
+    <Resource Include="images\treasure_room_3.jpg" />
+    <Resource Include="images\treasure_room_4.jpg" />
   </ItemGroup>
 
 </Project>
