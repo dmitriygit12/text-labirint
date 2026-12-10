@@ -17,10 +17,6 @@
         </Grid.RowDefinitions>
 
         <Grid Grid.Row="0" Grid.Column="0" Margin="10">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
-
             <Image x:Name="MyImage"
                    Stretch="Uniform"
                    VerticalAlignment="Center"
@@ -51,28 +47,25 @@
                    TextWrapping="Wrap"
                    Margin="10"
                    VerticalAlignment="Top" />
-        <TextBlock  Grid.Row="1" x:Name="TextBlock"
-           FontSize="16"
-           TextWrapping="Wrap"
-           Margin="71,11,179,206" RenderTransformOrigin="0.5,0.5" >
-            <TextBlock.RenderTransform>
-                <TransformGroup>
-                    <ScaleTransform/>
-                    <SkewTransform/>
-                    <RotateTransform Angle="0.326"/>
-                    <TranslateTransform/>
-                </TransformGroup>
-            </TextBlock.RenderTransform>
-        </TextBlock>
 
+        <TextBlock Grid.Row="1" x:Name="TextBlock"
+                   FontSize="16"
+                   TextWrapping="Wrap"
+                   Margin="20,10,20,100" 
+                   VerticalAlignment="Top" />
 
-        <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" x:Name="ButtonsPanel" Margin="0,84,0,10" Orientation="Horizontal" HorizontalAlignment="Center" Width="543">
-            <Button x:Name="Button1" Click="Button_Click" Margin="5" Padding="8,5" FontSize="12" MinWidth="100" />
-            <Button x:Name="Button2" Click="Button_Click" Margin="5" Padding="8,5" FontSize="12" MinWidth="100" />
-            <Button x:Name="Button3" Click="Button_Click" Margin="5" Padding="8,5" FontSize="12" MinWidth="100" />
-            <Button x:Name="Button4" Click="Button_Click" Margin="5" Padding="8,5" FontSize="12" MinWidth="100" />
-            <Button x:Name="Button5" Click="Button_Click" Margin="5" Padding="8,5" FontSize="12" MinWidth="100" />
-            <Button x:Name="Button6" Click="Button_Click" Margin="5" Padding="8,5" FontSize="12" MinWidth="100" />
-        </StackPanel>
+        <WrapPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" 
+                   x:Name="ButtonsPanel" 
+                   Orientation="Horizontal" 
+                   HorizontalAlignment="Center" 
+                   VerticalAlignment="Bottom" 
+                   Margin="10,0,10,20">
+            <Button x:Name="Button1" Click="Button_Click" Margin="5" Padding="10,5" FontSize="12" MinWidth="120" />
+            <Button x:Name="Button2" Click="Button_Click" Margin="5" Padding="10,5" FontSize="12" MinWidth="120" />
+            <Button x:Name="Button3" Click="Button_Click" Margin="5" Padding="10,5" FontSize="12" MinWidth="120" />
+            <Button x:Name="Button4" Click="Button_Click" Margin="5" Padding="10,5" FontSize="12" MinWidth="120" />
+            <Button x:Name="Button5" Click="Button_Click" Margin="5" Padding="10,5" FontSize="12" MinWidth="120" />
+            <Button x:Name="Button6" Click="Button_Click" Margin="5" Padding="10,5" FontSize="12" MinWidth="120" />
+        </WrapPanel>
     </Grid>
 </Window>
