@@ -29,7 +29,11 @@ namespace ProjectWpfApp1
         }
 
         public ObservableCollection<Item> Tasks { get; set; }
-        public List<Item> ShopItems { get; set; }
+
+        // Инициализируем списки, чтобы не было NullReferenceException
+        public List<Item> ShopItems { get; set; } = new List<Item>();
+        public List<Item> ChestItems { get; set; } = new List<Item>();
+
         public int MaxInventory = 5;
 
         public int playerHp = 100;
@@ -40,10 +44,10 @@ namespace ProjectWpfApp1
 
         string[,] map = new string[5, 5]
         {
-            { "", "/images/finish_room_1.jpg", "", "/images/finish_room_2.jpg", "" },
-            { "/images/room_1.jpg", "/images/crossroad_1.jpg", "/images/crossroad_2.jpg", "/images/room_3.jpg", "" },
-            { "", "/images/crossroad_3.jpg", "/images/room_4.jpg", "/images/crossroad_4.jpg", "" },
-            { "/images/finish_room_3.jpg", "/images/crossroad_5.jpg", "/images/finish_room_4.jpg", "/images/room_1.jpg", "" },
+            { "", "/Images/finish_room_1.jpg", "", "/Images/finish_room_2.jpg", "" },
+            { "/Images/room_1.jpg", "/Images/crossroad_1.jpg", "/Images/merchant_room_1.jpg", "/Images/crossroad_2.jpg", "/Images/room_3.jpg" },
+            { "", "/Images/crossroad_3.jpg", "/Images/room_4.jpg", "/Images/crossroad_4.jpg", "" },
+            { "/Images/finish_room_3.jpg", "/Images/crossroad_5.jpg", "/Images/finish_room_4.jpg", "/Images/room_1.jpg", "" },
             { "", "", "", "", "" }
         };
 
@@ -54,15 +58,16 @@ namespace ProjectWpfApp1
         int playerRow = 2;
         int playerCol = 2;
 
+        // Состояния интерфейса
         bool isInventoryOpen = false;
         bool isShopOpen = false;
+        bool isChestOpen = false; // НОВОЕ: состояние меню сундука
         bool isBattleActive = false;
         bool isBattleItemMenuOpen = false;
         bool isGameOver = false;
         int finishRow = 0;
         int finishCol = 1;
         Dictionary<string, List<Item>> customShops = new Dictionary<string, List<Item>>();
-
 
         public MainWindow(string[,] customMap, int startR, int startC, int finR, int finC,
                   Dictionary<string, Enemy> customEnemies, Dictionary<string, List<Item>> shops, Dictionary<string, List<Item>> customChests)
@@ -80,7 +85,6 @@ namespace ProjectWpfApp1
             finishCol = finC;
             enemies = customEnemies;
             customShops = shops;
-
             chests = customChests;
 
             DataContext = this;
@@ -106,11 +110,13 @@ namespace ProjectWpfApp1
             {
                 string action = button.Content.ToString();
 
+                // 1. Инвентарь
                 if (isInventoryOpen)
                 {
                     if (action == "Закрыть") ToggleInventory();
                 }
 
+                // 2. Магазин
                 else if (isShopOpen)
                 {
                     if (action == "Отмена")
@@ -122,6 +128,39 @@ namespace ProjectWpfApp1
                     else if (button.Tag is Item selectedItem)
                     {
                         BuyItem(selectedItem);
+                    }
+                }
+
+                else if (isChestOpen)
+                {
+                    if (action == "Отмена")
+                    {
+                        isChestOpen = false;
+                        Print($"Вы отошли от сундука. HP: {playerHp}/{maxPlayerHp} | Золото: {playerGold}");
+                        ShowActions();
+                    }
+                    else if (button.Tag is Item chestItem)
+                    {
+                        if (Tasks.Count >= MaxInventory)
+                        {
+                            Print("Инвентарь полон! Нельзя взять предмет.");
+                            return;
+                        }
+
+                        Tasks.Add(chestItem);
+                        ChestItems.Remove(chestItem);
+                        chests[$"{playerRow},{playerCol}"].Remove(chestItem);
+
+                        if (ChestItems.Count == 0)
+                        {
+                            isChestOpen = false;
+                            Print($"Вы забрали все предметы из сундука. Мест: {Tasks.Count}/{MaxInventory}");
+                        }
+                        else
+                        {
+                            Print($"Взят предмет: {chestItem.Title}. В сундуке осталось: {ChestItems.Count}");
+                        }
+                        ShowActions();
                     }
                 }
 
@@ -153,16 +192,26 @@ namespace ProjectWpfApp1
                     else if (action == "Перейти к покупке")
                     {
                         string key = $"{playerRow},{playerCol}";
+
                         if (customShops.ContainsKey(key))
                             ShopItems = customShops[key];
+                        else
+                            ShopItems = new List<Item>();
 
                         isShopOpen = true;
                         Print($"Выберите товар. Золото: {playerGold} | Мест: {Tasks.Count}/{MaxInventory}");
                         ShowActions();
                     }
-                    else if (action == "Получить предметы из сундука")
+                    else if (action == "Открыть сундук")
                     {
-                        OpenChest();
+                        string key = $"{playerRow},{playerCol}";
+                        if (chests.ContainsKey(key) && chests[key].Count > 0)
+                        {
+                            ChestItems = chests[key];
+                            isChestOpen = true;
+                            Print("Выберите предмет, чтобы забрать его из сундука:");
+                            ShowActions();
+                        }
                     }
                     else
                     {
@@ -170,37 +219,6 @@ namespace ProjectWpfApp1
                     }
                 }
             }
-        }
-
-        private void OpenChest()
-        {
-            string key = $"{playerRow},{playerCol}";
-            if (!chests.ContainsKey(key) || chests[key].Count == 0)
-            {
-                Print("Сундук пуст.");
-                ShowActions();
-                return;
-            }
-
-            List<Item> chestItems = chests[key];
-            int freeSlots = MaxInventory - Tasks.Count;
-
-            if (freeSlots < chestItems.Count)
-            {
-                Print($"Недостаточно места в инвентаре! В сундуке предметов: {chestItems.Count}, свободных слотов: {freeSlots}.");
-                return;
-            }
-
-            List<string> receivedNames = new List<string>();
-            foreach (Item item in chestItems)
-            {
-                AddItem(item);
-                receivedNames.Add(item.Title);
-            }
-
-            chestItems.Clear();
-            Print($"Вы открыли сундук и получили: {string.Join(", ", receivedNames)}! Мест: {Tasks.Count}/{MaxInventory}");
-            ShowActions();
         }
 
         private bool HasNonEmptyChest()
@@ -237,6 +255,7 @@ namespace ProjectWpfApp1
                 EnemyTurn(log);
             }
         }
+
         private void UseBattleItem(Item item)
         {
             isBattleItemMenuOpen = false;
@@ -255,6 +274,7 @@ namespace ProjectWpfApp1
             }
             EnemyTurn(log);
         }
+
         private bool CheckEnemyDeath(string log)
         {
             if (currentEnemy.Hp <= 0)
@@ -278,6 +298,7 @@ namespace ProjectWpfApp1
             }
             return false;
         }
+
         private void EnemyTurn(string log)
         {
             playerHp -= currentEnemy.Damage;
@@ -295,6 +316,7 @@ namespace ProjectWpfApp1
             Print(log);
             ShowActions();
         }
+
         private void BuyItem(Item item)
         {
             if (Tasks.Count >= MaxInventory)
@@ -318,6 +340,7 @@ namespace ProjectWpfApp1
             });
             Print($"Куплено: {item.Title}! Золото: {playerGold} | Мест: {Tasks.Count}/{MaxInventory}");
         }
+
         public void PathCheck(string path)
         {
             int nextRow = playerRow;
@@ -357,6 +380,7 @@ namespace ProjectWpfApp1
             }
             ShowActions();
         }
+
         public void ShowRoom()
         {
             try
@@ -386,9 +410,11 @@ namespace ProjectWpfApp1
                 Print($"Ошибка загрузки: {ex.Message}");
             }
         }
-        private bool IsInShop() => customShops.ContainsKey($"{playerRow},{playerCol}") || map[playerRow, playerCol].Contains("shop");
+
+        private bool IsInShop() => customShops.ContainsKey($"{playerRow},{playerCol}") || map[playerRow, playerCol].Contains("merchant_room");
 
         public void Print(string text) => StatusTextBlock.Text = text;
+
         private void ToggleInventory()
         {
             isInventoryOpen = !isInventoryOpen;
@@ -409,6 +435,7 @@ namespace ProjectWpfApp1
             }
             ShowActions();
         }
+
         private void ShowActions()
         {
             Button[] buttons = { Button1, Button2, Button3, Button4, Button5, Button6 };
@@ -418,18 +445,21 @@ namespace ProjectWpfApp1
                 btn.Tag = null;
             }
             if (isGameOver) return;
+
+            // 1. Инвентарь
             if (isInventoryOpen)
             {
                 Button1.Content = "Закрыть";
                 Button1.Visibility = Visibility.Visible;
             }
+            // 2. Магазин
             else if (isShopOpen)
             {
                 int btnIndex = 0;
                 for (int i = 0; i < ShopItems.Count && btnIndex < buttons.Length - 1; i++)
                 {
                     Item item = ShopItems[i];
-                    buttons[btnIndex].Content = $"Купить: {item.Title} ({item.Price} зол.)";
+                    buttons[btnIndex].Content = $"Купить: {item.Title} ({item.Price} зл.)";
                     buttons[btnIndex].Tag = item;
                     buttons[btnIndex].Visibility = Visibility.Visible;
                     btnIndex++;
@@ -437,6 +467,22 @@ namespace ProjectWpfApp1
                 buttons[btnIndex].Content = "Отмена";
                 buttons[btnIndex].Visibility = Visibility.Visible;
             }
+            // 3. Сундук (НОВОЕ)
+            else if (isChestOpen)
+            {
+                int btnIndex = 0;
+                for (int i = 0; i < ChestItems.Count && btnIndex < buttons.Length - 1; i++)
+                {
+                    Item item = ChestItems[i];
+                    buttons[btnIndex].Content = $"Взять: {item.Title}";
+                    buttons[btnIndex].Tag = item;
+                    buttons[btnIndex].Visibility = Visibility.Visible;
+                    btnIndex++;
+                }
+                buttons[btnIndex].Content = "Отмена";
+                buttons[btnIndex].Visibility = Visibility.Visible;
+            }
+            // 4. Бой
             else if (isBattleActive)
             {
                 if (isBattleItemMenuOpen)
@@ -447,7 +493,7 @@ namespace ProjectWpfApp1
                         Item item = Tasks[i];
                         if (item.Type == "Оружие" || item.Type == "Расходник")
                         {
-                            buttons[btnIndex].Content = $"{btnIndex + 1}. {item.Title} ({item.Stats})";
+                            buttons[btnIndex].Content = $"{btnIndex + 1}. {item.Title}";
                             buttons[btnIndex].Tag = item;
                             buttons[btnIndex].Visibility = Visibility.Visible;
                             btnIndex++;
@@ -466,6 +512,7 @@ namespace ProjectWpfApp1
                     Button3.Visibility = Visibility.Visible;
                 }
             }
+            // 5. Обычные действия
             else
             {
                 Button1.Content = "Просмотр инвентаря";
@@ -478,6 +525,7 @@ namespace ProjectWpfApp1
                 Button4.Visibility = Visibility.Visible;
                 Button5.Content = "Пойти вправо";
                 Button5.Visibility = Visibility.Visible;
+
                 if (IsInShop())
                 {
                     Button6.Content = "Перейти к покупке";
@@ -485,12 +533,10 @@ namespace ProjectWpfApp1
                 }
                 else if (HasNonEmptyChest())
                 {
-                    Button6.Content = "Получить предметы из сундука";
+                    Button6.Content = "Открыть сундук";
                     Button6.Visibility = Visibility.Visible;
                 }
             }
         }
     }
 }
-
-

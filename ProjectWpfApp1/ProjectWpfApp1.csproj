@@ -9,61 +9,113 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="images\crossroad_1.jpg" />
-    <None Remove="images\crossroad_2.jpg" />
-    <None Remove="images\crossroad_3.jpg" />
-    <None Remove="images\crossroad_4.jpg" />
-    <None Remove="images\crossroad_5.jpg" />
-    <None Remove="images\enemy_crossroad_1.jpg" />
-    <None Remove="images\enemy_crossroad_2.jpg" />
-    <None Remove="images\enemy_crossroad_3.jpg" />
-    <None Remove="images\enemy_crossroad_4.jpg" />
-    <None Remove="images\enemy_crossroad_5.jpg" />
-    <None Remove="images\finish_room_1.jpg" />
-    <None Remove="images\finish_room_2.jpg" />
-    <None Remove="images\finish_room_3.jpg" />
-    <None Remove="images\finish_room_4.jpg" />
-    <None Remove="images\merchant_room_1.jpg" />
-    <None Remove="images\merchant_room_2.jpg" />
-    <None Remove="images\merchant_room_3.jpg" />
-    <None Remove="images\merchant_room_4.jpg" />
-    <None Remove="images\room_1.jpg" />
-    <None Remove="images\room_2.jpg" />
-    <None Remove="images\room_3.jpg" />
-    <None Remove="images\room_4.jpg" />
-    <None Remove="images\treasure_room_1.jpg" />
-    <None Remove="images\treasure_room_2.jpg" />
-    <None Remove="images\treasure_room_3.jpg" />
-    <None Remove="images\treasure_room_4.jpg" />
+    <None Remove="Images\crossroad_1.jpg" />
+    <None Remove="Images\crossroad_2.jpg" />
+    <None Remove="Images\crossroad_3.jpg" />
+    <None Remove="Images\crossroad_4.jpg" />
+    <None Remove="Images\crossroad_5.jpg" />
+    <None Remove="Images\enemy_crossroad_1.jpg" />
+    <None Remove="Images\enemy_crossroad_2.jpg" />
+    <None Remove="Images\enemy_crossroad_3.jpg" />
+    <None Remove="Images\enemy_crossroad_4.jpg" />
+    <None Remove="Images\enemy_crossroad_5.jpg" />
+    <None Remove="Images\finish_room_1.jpg" />
+    <None Remove="Images\finish_room_2.jpg" />
+    <None Remove="Images\finish_room_3.jpg" />
+    <None Remove="Images\finish_room_4.jpg" />
+    <None Remove="Images\merchant_room_1.jpg" />
+    <None Remove="Images\merchant_room_2.jpg" />
+    <None Remove="Images\merchant_room_3.jpg" />
+    <None Remove="Images\merchant_room_4.jpg" />
+    <None Remove="Images\room_1.jpg" />
+    <None Remove="Images\room_2.jpg" />
+    <None Remove="Images\room_3.jpg" />
+    <None Remove="Images\room_4.jpg" />
+    <None Remove="Images\treasure_room_1.jpg" />
+    <None Remove="Images\treasure_room_2.jpg" />
+    <None Remove="Images\treasure_room_3.jpg" />
+    <None Remove="Images\treasure_room_4.jpg" />
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="images\crossroad_1.jpg" />
-    <Resource Include="images\crossroad_2.jpg" />
-    <Resource Include="images\crossroad_3.jpg" />
-    <Resource Include="images\crossroad_4.jpg" />
-    <Resource Include="images\crossroad_5.jpg" />
-    <Resource Include="images\enemy_crossroad_1.jpg" />
-    <Resource Include="images\enemy_crossroad_2.jpg" />
-    <Resource Include="images\enemy_crossroad_3.jpg" />
-    <Resource Include="images\enemy_crossroad_4.jpg" />
-    <Resource Include="images\enemy_crossroad_5.jpg" />
-    <Resource Include="images\finish_room_1.jpg" />
-    <Resource Include="images\finish_room_2.jpg" />
-    <Resource Include="images\finish_room_3.jpg" />
-    <Resource Include="images\finish_room_4.jpg" />
-    <Resource Include="images\merchant_room_1.jpg" />
-    <Resource Include="images\merchant_room_2.jpg" />
-    <Resource Include="images\merchant_room_3.jpg" />
-    <Resource Include="images\merchant_room_4.jpg" />
-    <Resource Include="images\room_1.jpg" />
-    <Resource Include="images\room_2.jpg" />
-    <Resource Include="images\room_3.jpg" />
-    <Resource Include="images\room_4.jpg" />
-    <Resource Include="images\treasure_room_1.jpg" />
-    <Resource Include="images\treasure_room_2.jpg" />
-    <Resource Include="images\treasure_room_3.jpg" />
-    <Resource Include="images\treasure_room_4.jpg" />
+    <Resource Include="Images\crossroad_1.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\crossroad_2.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\crossroad_3.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\crossroad_4.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\crossroad_5.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\enemy_crossroad_1.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\enemy_crossroad_2.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\enemy_crossroad_3.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\enemy_crossroad_4.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\enemy_crossroad_5.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\finish_room_1.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\finish_room_2.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\finish_room_3.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\finish_room_4.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\merchant_room_1.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\merchant_room_2.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\merchant_room_3.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\merchant_room_4.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\room_1.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\room_2.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\room_3.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\room_4.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\treasure_room_1.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\treasure_room_2.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\treasure_room_3.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\treasure_room_4.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
   </ItemGroup>
 
 </Project>
